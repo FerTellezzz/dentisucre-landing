@@ -380,6 +380,154 @@ footer{background:var(--w);border-top:1px solid var(--b);padding:2.25rem 2.5rem}
 }
 
 /* ══════════════════════════════════════════
+   RESPONSIVE — TABLET  ≤1024px
+══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:55fr 45fr}
+  .hero-h1{font-size:clamp(3.5rem,8vw,9rem)}
+  .feat-txt{font-size:clamp(2.25rem,5vw,5rem)}
+  .feat-photo{width:28%}
+  .about{grid-template-columns:1fr 1fr}
+  .about-content{padding:5rem 2rem 5rem 3rem}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .stat-n{font-size:clamp(3.5rem,5.5vw,5.5rem)}
+  .cta-h2{font-size:clamp(4rem,10vw,11rem)}
+  .scard-title{font-size:1.6rem}
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE  ≤768px
+══════════════════════════════════════════ */
+@media(max-width:768px){
+
+  /* ── Navbar ── */
+  .nav{padding:0 1.25rem;gap:.75rem}
+  .logo{font-size:1.2rem}
+  .nav-emg .emg-txt{display:none}          /* oculta texto, queda solo el punto */
+  .pill{padding:.5rem 1.1rem;font-size:.65rem}
+
+  /* ── Hero ── */
+  .hero{
+    grid-template-columns:1fr;
+    min-height:auto
+  }
+  .hero-r{
+    height:72vw;
+    order:-1                               /* foto arriba, contenido abajo */
+  }
+  .hero-r-img{object-position:50% 20%}
+  .fcards{
+    left:auto;right:1rem;bottom:1rem;
+    width:13rem
+  }
+  .fcard{padding:.7rem .875rem}
+  .fcard-t{font-size:.75rem}
+  .hero-l{
+    padding:2rem 1.25rem 2.5rem;
+    gap:1.5rem
+  }
+  .hero-h1{
+    font-size:clamp(3.25rem,14vw,6rem);
+    flex:none
+  }
+  .hero-cards{gap:.625rem}
+  .hcard{aspect-ratio:16/10}
+  .svc-mini{flex-direction:column;align-items:flex-start;gap:.875rem}
+
+  /* ── Features ── */
+  .features{padding:0 1.25rem}
+  .feat-row{padding:1.75rem 0;gap:1rem}
+  .feat-txt{font-size:clamp(2rem,10vw,3.75rem)}
+  .feat-n{width:2rem;font-size:.62rem}
+  .feat-plus{width:2.25rem;height:2.25rem;font-size:1rem}
+  .feat-photo{
+    width:100%;height:220px;
+    position:relative;            /* saca del absolute, pasa a bloque */
+    margin-top:1.5rem;
+    border-radius:.875rem;
+    overflow:hidden
+  }
+  .feat-photo img{
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85) 60%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85) 60%,transparent 100%)
+  }
+  .feat-body{padding:1.5rem 0 2.5rem;max-width:100%}
+
+  /* ── Servicios ── */
+  .services{padding:64px 1.25rem}
+  .svc-grid{grid-template-columns:1fr}
+  .scard{
+    border-right:none !important;
+    border-bottom:1px solid rgba(10,10,10,.1) !important
+  }
+  .scard:last-child{border-bottom:none !important}
+  .scard-img{aspect-ratio:16/7}
+  .scard-title{font-size:1.75rem}
+
+  /* ── Stats ── */
+  .stats{grid-template-columns:1fr}
+  .stat-col{
+    padding:3rem 1.25rem;
+    border-right:none;
+    border-bottom:1px solid var(--bw)
+  }
+  .stat-col:last-child{border-bottom:none}
+  .stat-n{font-size:clamp(4rem,16vw,6.5rem)}
+
+  /* ── About ── */
+  .about{grid-template-columns:1fr}
+  .about-img-wrap{height:75vw;min-height:280px}
+  .about-content{
+    padding:3rem 1.25rem;
+    border-left:none;
+    border-top:1px solid var(--b)
+  }
+  .about-h2{font-size:clamp(2.75rem,12vw,5rem)}
+  .about-body{font-size:.9rem}
+
+  /* ── Testimonios ── */
+  .testimonials{padding:64px 1.25rem}
+  .tgrid{grid-template-columns:1fr}
+  .sec-h2{font-size:clamp(2.25rem,10vw,4rem)}
+
+  /* ── CTA Final ── */
+  .cta{padding:72px 1.25rem;gap:1.5rem}
+  .cta-h2{font-size:clamp(4rem,17vw,7rem);line-height:.88}
+  .cta-sub{font-size:.9rem}
+  .cta-btns{flex-direction:column;align-items:center;width:100%}
+  .cta-btns .pill{width:100%;justify-content:center;padding:.9rem 1.5rem}
+
+  /* ── Footer ── */
+  footer{padding:2rem 1.25rem}
+  .foot-top{
+    grid-template-columns:1fr;
+    gap:1.75rem;
+    text-align:center
+  }
+  .foot-links{flex-wrap:wrap;justify-content:center;gap:1.25rem}
+  .foot-social{justify-content:center}
+  .logo{display:inline-block}
+
+  /* ── WhatsApp ── */
+  .wa-btn{bottom:1.25rem;right:1.25rem;width:3rem;height:3rem}
+  .wa-btn svg{width:19px;height:19px}
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE PEQUEÑO  ≤480px
+══════════════════════════════════════════ */
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(2.75rem,15vw,5rem)}
+  .feat-txt{font-size:clamp(1.75rem,11vw,3.25rem)}
+  .nav .pill{display:none}                 /* oculta botón Menú en pantallas muy chicas */
+  .hero-r{height:85vw}
+  .fcards{display:none}                    /* floating cards desaparecen en mobile chico */
+  .stat-n{font-size:clamp(3.5rem,18vw,6rem)}
+  .cta-h2{font-size:clamp(3.5rem,18vw,6rem)}
+  .scard-img{aspect-ratio:16/8}
+}
+
+/* ══════════════════════════════════════════
    ANIMACIONES ENTRADA
 ══════════════════════════════════════════ */
 .reveal{
@@ -398,7 +546,7 @@ footer{background:var(--w);border-top:1px solid var(--b);padding:2.25rem 2.5rem}
   <a href="#" class="logo">DENTI<br>SUCRE</a>
   <button class="pill od">Menú</button>
   <a href="tel:59170000000" class="nav-emg">
-    <span class="pulse"></span>Emergencia Dental
+    <span class="pulse"></span><span class="emg-txt">Emergencia Dental</span>
   </a>
 </header>
 
