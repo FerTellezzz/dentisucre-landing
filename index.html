@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentiSucre — Sonrisas que Transforman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   RESET & TOKENS
+══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --w:#F4F4F4;
+  --k:#0A0A0A;
+  --d:#111111;
+  --c:#E8EBF0;
+  --r:#C62828;
+  --g:#25D366;
+  --b:rgba(10,10,10,.1);
+  --bw:rgba(255,255,255,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--w);color:var(--k);font-family:'Barlow',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ══════════════════════════════════════════
+   TIPOGRAFÍA GLOBAL
+══════════════════════════════════════════ */
+.h-display{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  letter-spacing:-.03em;
+  line-height:.9;
+  text-transform:uppercase
+}
+.lbl{
+  font-size:.68rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;opacity:.42;
+  display:block;margin-bottom:.75rem
+}
+
+/* ══════════════════════════════════════════
+   PILLS / BOTONES
+══════════════════════════════════════════ */
+.pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  border-radius:9999px;padding:.6rem 1.6rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s,transform .18s;
+  border:1.5px solid transparent;white-space:nowrap
+}
+.pill:hover{transform:translateY(-1px)}
+.od{border-color:var(--k);color:var(--k)}
+.od:hover{background:var(--k);color:var(--w)}
+.ow{border-color:rgba(255,255,255,.6);color:var(--w)}
+.ow:hover{background:var(--w);color:var(--d);border-color:var(--w)}
+.fw{background:var(--w);border-color:var(--w);color:var(--d)}
+.fw:hover{background:transparent;color:var(--w)}
+.fd{background:var(--k);border-color:var(--k);color:var(--w)}
+.fd:hover{background:transparent;color:var(--k)}
+
+.ic{
+  width:2.25rem;height:2.25rem;border:1.5px solid var(--b);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:.85rem;
+  transition:background .18s,color .18s,border-color .18s;cursor:pointer
+}
+.ic:hover{background:var(--k);color:var(--w);border-color:var(--k)}
+
+/* ══════════════════════════════════════════
+   NAVBAR — sticky + blur
+══════════════════════════════════════════ */
+.nav{
+  position:sticky;top:0;z-index:200;
+  height:4.25rem;display:flex;align-items:center;
+  justify-content:space-between;padding:0 2.5rem;
+  background:rgba(244,244,244,.88);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--b);
+  transition:box-shadow .3s
+}
+.nav.scrolled{box-shadow:0 2px 24px rgba(10,10,10,.07)}
+.logo{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:1.5rem;line-height:.88;letter-spacing:-.01em;
+  text-transform:uppercase;color:var(--k)
+}
+.nav-emg{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--r)
+}
+.pulse{
+  width:.5rem;height:.5rem;border-radius:50%;background:var(--r);
+  animation:blink 1.6s ease-in-out infinite
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ══════════════════════════════════════════
+   HERO — 60/40 split, foto sangra al borde
+══════════════════════════════════════════ */
+.hero{
+  display:grid;
+  grid-template-columns:60fr 40fr;
+  min-height:calc(100vh - 4.25rem);
+  overflow:hidden
+}
+.hero-l{
+  display:flex;flex-direction:column;
+  padding:3.5rem 3rem 3.5rem 2.5rem;
+  border-right:1px solid var(--b);gap:2rem
+}
+.hero-h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:clamp(3.5rem,8vw,10rem);
+  line-height:.88;letter-spacing:-.035em;
+  text-transform:uppercase;
+  flex:1;display:flex;flex-direction:column;justify-content:center
+}
+.hero-h1 .sl{opacity:.16;margin:0 .04em}
+.hero-h1 .l2{display:block}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.hcard{
+  background:var(--c);border-radius:.875rem;
+  aspect-ratio:4/3;overflow:hidden
+}
+.hcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hcard:hover img{transform:scale(1.04)}
+.svc-mini{
+  grid-column:1/-1;background:var(--d);color:var(--w);
+  border-radius:.875rem;padding:1.375rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem
+}
+.m-lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.4;margin-bottom:.3rem}
+.m-title{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:1.1rem;line-height:1.1;letter-spacing:-.01em
+}
+
+/* Hero right — foto sin márgenes, sangra al borde */
+.hero-r{
+  position:relative;overflow:hidden;
+  background:var(--c)
+}
+.hero-r-img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:50% 15%;
+  display:block
+}
+.fcards{
+  position:absolute;left:-1rem;bottom:3rem;
+  display:flex;flex-direction:column;gap:.625rem;
+  width:15.5rem;z-index:10
+}
+.fcard{
+  background:rgba(244,244,244,.93);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:.75rem;padding:.875rem 1rem .875rem 1.125rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  box-shadow:0 4px 24px rgba(10,10,10,.1)
+}
+.fcard-t{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:.82rem;line-height:1.25;color:var(--k)
+}
+
+/* ══════════════════════════════════════════
+   FEATURES — acordeón con foto derecha
+══════════════════════════════════════════ */
+.features{
+  border-top:1px solid var(--b);
+  position:relative;overflow:hidden;
+  padding:0 2.5rem
+}
+.feat-row{
+  display:flex;align-items:center;gap:1.5rem;
+  padding:2.5rem 0;border-bottom:1px solid var(--b);
+  cursor:pointer;position:relative;z-index:2;
+  transition:opacity .2s
+}
+.feat-row:hover{opacity:.6}
+.feat-row:hover .feat-plus{background:var(--k);color:var(--w);border-color:var(--k)}
+.feat-n{font-size:.68rem;font-weight:600;letter-spacing:.1em;opacity:.3;width:2.5rem;flex-shrink:0}
+.feat-txt{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:clamp(2.5rem,5.5vw,6.5rem);
+  letter-spacing:-.035em;text-transform:uppercase;line-height:1;flex:1
+}
+.feat-plus{
+  width:2.75rem;height:2.75rem;border:1.5px solid var(--b);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:300;flex-shrink:0;
+  transition:background .18s,color .18s,border-color .18s
+}
+.feat-photo{
+  position:absolute;right:0;top:0;height:100%;width:30%;
+  pointer-events:none;z-index:1;overflow:hidden
+}
+.feat-photo img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  filter:grayscale(20%);
+  mask-image:linear-gradient(to left,rgba(0,0,0,.85) 40%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,.85) 40%,transparent 100%)
+}
+.feat-body{
+  padding:2rem 0 3.5rem;max-width:30rem;
+  font-size:.9rem;line-height:1.75;opacity:.52;
+  position:relative;z-index:2
+}
+
+/* ══════════════════════════════════════════
+   SERVICES — 2×2 grid
+══════════════════════════════════════════ */
+.services{padding:120px 2.5rem;background:var(--c)}
+.sec-lbl{margin-bottom:2.5rem}
+.svc-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid rgba(10,10,10,.1);
+  border-radius:1rem;overflow:hidden
+}
+.scard{
+  background:var(--c);padding:2.5rem 2rem;
+  border-right:1px solid rgba(10,10,10,.1);
+  border-bottom:1px solid rgba(10,10,10,.1);
+  display:flex;flex-direction:column;gap:.875rem;
+  cursor:pointer;
+  transition:background .2s,transform .2s,box-shadow .2s
+}
+.scard:nth-child(2),.scard:nth-child(4){border-right:none}
+.scard:nth-child(3),.scard:nth-child(4){border-bottom:none}
+.scard:hover{
+  background:var(--w);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(10,10,10,.08);
+  z-index:2;position:relative
+}
+.scard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.scard-title{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:1.85rem;letter-spacing:-.025em;line-height:.96;
+  text-transform:uppercase
+}
+.scard-desc{font-size:.85rem;line-height:1.6;opacity:.52}
+.scard-num{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:5rem;line-height:1;letter-spacing:-.04em;
+  opacity:.05;text-align:right;margin-top:auto
+}
+.scard-img{
+  border-radius:.625rem;overflow:hidden;
+  aspect-ratio:16/9;margin-bottom:.25rem;
+  background:var(--w)
+}
+.scard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s
+}
+.scard:hover .scard-img img{transform:scale(1.04)}
+
+/* ══════════════════════════════════════════
+   STATS — barra negra, números enormes
+══════════════════════════════════════════ */
+.stats{background:var(--d);display:grid;grid-template-columns:repeat(3,1fr)}
+.stat-col{
+  padding:4.5rem 2.5rem;display:flex;flex-direction:column;gap:.4rem;
+  border-right:1px solid var(--bw)
+}
+.stat-col:last-child{border-right:none}
+.stat-n{
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-size:clamp(4rem,6.5vw,7rem);line-height:.85;
+  letter-spacing:-.045em;color:var(--w)
+}
+.stat-l{
+  font-size:.7rem;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--w);opacity:.38;margin-top:.4rem
+}
+
+/* ══════════════════════════════════════════
+   ABOUT — foto + texto
+══════════════════════════════════════════ */
+.about{
+  display:grid;grid-template-columns:45fr 55fr;
+  min-height:65vh;border-top:1px solid var(--b)
+}
+.about-img-wrap{overflow:hidden;background:var(--c)}
+.about-img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.about-content{
+  padding:120px 3rem 120px 4.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:1.75rem;border-left:1px solid var(--b)
+}
+.about-h2{font-size:clamp(3rem,5.5vw,7rem)}
+.about-h2 .dim{opacity:.18}
+.about-body{font-size:.95rem;line-height:1.8;opacity:.58;max-width:32rem}
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════ */
+.testimonials{padding:120px 2.5rem;border-top:1px solid var(--b)}
+.test-hdr{margin-bottom:3rem}
+.sec-h2{font-size:clamp(2.5rem,4vw,4.5rem);margin-top:.5rem}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tcard{
+  background:var(--c);border-radius:1rem;padding:2.25rem 2rem;
+  display:flex;flex-direction:column;gap:1.25rem;
+  transition:background .2s,transform .2s
+}
+.tcard:hover{background:#d8dce5;transform:translateY(-3px)}
+.stars{font-size:.9rem;letter-spacing:.04em;color:var(--k)}
+.tquote{font-size:.94rem;line-height:1.7;flex:1;font-style:italic}
+.tauthor{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.38}
+
+/* ══════════════════════════════════════════
+   CTA FINAL — sección negra
+══════════════════════════════════════════ */
+.cta{
+  background:var(--d);color:var(--w);
+  padding:120px 2.5rem;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:2rem
+}
+.cta-h2{font-size:clamp(5rem,12vw,15rem)}
+.cta-h2 .dim{opacity:.14;display:block;line-height:1.5;font-size:.55em}
+.cta-sub{font-size:.95rem;line-height:1.75;opacity:.52;max-width:32rem}
+.cta-address{
+  font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.38;margin-top:-.5rem
+}
+.cta-btns{display:flex;gap:.875rem;flex-wrap:wrap;justify-content:center;margin-top:.75rem}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{background:var(--w);border-top:1px solid var(--b);padding:2.25rem 2.5rem}
+.foot-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  align-items:center;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--b);margin-bottom:1.25rem
+}
+.foot-links{display:flex;gap:2rem;justify-content:center}
+.foot-links a{
+  font-size:.8rem;font-weight:500;color:var(--k);opacity:.45;
+  letter-spacing:.04em;transition:opacity .15s
+}
+.foot-links a:hover{opacity:1}
+.foot-social{display:flex;gap:1.25rem;justify-content:flex-end}
+.soc-link{
+  display:flex;align-items:center;gap:.45rem;
+  font-size:.75rem;font-weight:600;color:var(--k);opacity:.4;
+  letter-spacing:.03em;transition:opacity .15s
+}
+.soc-link:hover{opacity:1}
+.soc-link svg{flex-shrink:0}
+.foot-copy{text-align:center;font-size:.7rem;opacity:.28;letter-spacing:.04em}
+
+/* ══════════════════════════════════════════
+   WHATSAPP FLOTANTE
+══════════════════════════════════════════ */
+.wa-btn{
+  position:fixed;bottom:2rem;right:2rem;z-index:300;
+  width:3.5rem;height:3.5rem;border-radius:50%;
+  background:var(--g);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.45);
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none
+}
+.wa-btn:hover{
+  transform:scale(1.12) translateY(-2px);
+  box-shadow:0 8px 32px rgba(37,211,102,.55)
+}
+
+/* ══════════════════════════════════════════
+   ANIMACIONES ENTRADA
+══════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .55s ease,transform .55s ease
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAVBAR
+════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <a href="#" class="logo">DENTI<br>SUCRE</a>
+  <button class="pill od">Menú</button>
+  <a href="tel:59170000000" class="nav-emg">
+    <span class="pulse"></span>Emergencia Dental
+  </a>
+</header>
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero">
+
+  <!-- Izquierda 60% -->
+  <div class="hero-l">
+    <span class="lbl">Transforma Tu Sonrisa</span>
+
+    <h1 class="hero-h1">
+      <span style="white-space:nowrap">ODONTOLOGÍA</span>
+      <span class="l2"><span class="sl">/</span> ESTÉTICA</span>
+    </h1>
+
+    <div class="hero-cards">
+      <div class="hcard">
+        <img
+          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80"
+          alt="Clínica dental moderna"
+          loading="eager"
+        />
+      </div>
+      <div class="hcard">
+        <img
+          src="https://nexxusodontologia.com.br/wp-content/uploads/2022/05/dentista-clinico-geral-3.jpg"
+          alt="Sonrisa profesional"
+          loading="eager"
+        />
+      </div>
+      <div class="svc-mini">
+        <div>
+          <div class="m-lbl">Consulta</div>
+          <div class="m-title">Servicios de<br>Restauración Dental</div>
+        </div>
+        <a href="#servicios" class="pill ow" style="flex-shrink:0">Reservar Turno &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Derecha 40% — foto sangra al borde sin márgenes -->
+  <div class="hero-r">
+    <img
+      src="https://i.pinimg.com/736x/aa/9e/61/aa9e61cea0749fbe84dce06c25754365.jpg"
+      alt="Sonrisa DentiSucre"
+      class="hero-r-img"
+    />
+
+    <!-- Cards flotantes -->
+    <div class="fcards">
+      <div class="fcard">
+        <span class="fcard-t">El Proceso de Blanqueamiento</span>
+        <div class="ic">↗</div>
+      </div>
+      <div class="fcard">
+        <span class="fcard-t">Cuidado de Tu Sonrisa</span>
+        <div class="ic">↗</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════
+     FEATURES — acordeón
+════════════════════════════════════ -->
+<section class="features">
+  <div class="feat-row reveal">
+    <span class="feat-n">01</span>
+    <span class="feat-txt">Tecnología de Punta</span>
+    <div class="feat-plus">+</div>
+  </div>
+  <div class="feat-row reveal">
+    <span class="feat-n">02</span>
+    <span class="feat-txt">Procedimientos Sin Dolor</span>
+    <div class="feat-plus">+</div>
+  </div>
+  <div class="feat-row reveal">
+    <span class="feat-n">03</span>
+    <span class="feat-txt">Equipo Especializado</span>
+    <div class="feat-plus">+</div>
+  </div>
+
+  <p class="feat-body reveal">
+    Nos comprometemos a brindar atención odontológica de excelencia en el corazón de Sucre, Bolivia.
+  </p>
+
+  <!-- Foto decorativa derecha -->
+  <div class="feat-photo">
+    <img
+      src="https://i.pinimg.com/originals/4e/d4/cf/4ed4cff77b50ffbc5e8f3a0392091a39.jpg"
+      alt=""
+      aria-hidden="true"
+    />
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     SERVICIOS
+════════════════════════════════════ -->
+<section class="services" id="servicios">
+  <div class="sec-lbl">
+    <span class="lbl">Nuestros Servicios</span>
+  </div>
+  <div class="svc-grid">
+
+    <div class="scard reveal">
+      <div class="scard-img">
+        <img src="https://albaclinicadental.com/es/wp-content/uploads/alba-clinica-dental-blanqueamiento-dental-01.jpg" alt="Blanqueamiento dental" loading="lazy" />
+      </div>
+      <div class="scard-head">
+        <h3 class="scard-title">Blanqueamiento<br>Dental</h3>
+        <div class="ic">↗</div>
+      </div>
+      <p class="scard-desc">Resultados visibles desde la primera sesión</p>
+      <div class="scard-num">01</div>
+    </div>
+
+    <div class="scard reveal">
+      <div class="scard-img">
+        <img src="https://www.noticiasensalud.com/wp-content/uploads/2022/07/ortodoncia-invisible-1024x580.jpg" alt="Ortodoncia invisible" loading="lazy" />
+      </div>
+      <div class="scard-head">
+        <h3 class="scard-title">Ortodoncia<br>Invisible</h3>
+        <div class="ic">↗</div>
+      </div>
+      <p class="scard-desc">Alineadores Invisalign certificados</p>
+      <div class="scard-num">02</div>
+    </div>
+
+    <div class="scard reveal">
+      <div class="scard-img">
+        <img src="https://www.odosdental.com/wp-content/uploads/2021/12/anatomy-of-healthy-teeth-and-tooth-dental-implant-2021-08-26-16-56-57-utc-1-1536x1152.jpg" alt="Implantes dentales" loading="lazy" />
+      </div>
+      <div class="scard-head">
+        <h3 class="scard-title">Implantes<br>Dentales</h3>
+        <div class="ic">↗</div>
+      </div>
+      <p class="scard-desc">Solución permanente y natural</p>
+      <div class="scard-num">03</div>
+    </div>
+
+    <div class="scard reveal">
+      <div class="scard-img">
+        <img src="https://clinicadentallopezgonzalez.com/wp-content/uploads/2021/10/odontopediatria.png" alt="Odontopediatría" loading="lazy" />
+      </div>
+      <div class="scard-head">
+        <h3 class="scard-title">Odonto<br>pediatría</h3>
+        <div class="ic">↗</div>
+      </div>
+      <p class="scard-desc">Cuidado especializado para niños</p>
+      <div class="scard-num">04</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     ESTADÍSTICAS
+════════════════════════════════════ -->
+<section class="stats">
+  <div class="stat-col reveal">
+    <span class="stat-n">1,200+</span>
+    <span class="stat-l">Pacientes Atendidos</span>
+  </div>
+  <div class="stat-col reveal">
+    <span class="stat-n">8 Años</span>
+    <span class="stat-l">de Experiencia</span>
+  </div>
+  <div class="stat-col reveal">
+    <span class="stat-n">98%</span>
+    <span class="stat-l">Satisfacción</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     SOBRE NOSOTROS / DOCTORA
+════════════════════════════════════ -->
+<section class="about" id="nosotros">
+  <div class="about-img-wrap">
+    <img
+      src="https://img.magnific.com/fotos-premium/retrato-mujer-sonriendo-clinica-dental-luciendo-segura-feliz_162944-5015.jpg"
+      alt="Dra. Valeria Montoya — DentiSucre"
+      class="about-img"
+    />
+  </div>
+  <div class="about-content">
+    <span class="lbl">Nuestro Equipo</span>
+    <h2 class="h-display about-h2">
+      Dra. Valeria<br>
+      <span class="dim">/ Montoya</span>
+    </h2>
+    <p class="about-body">
+      Especialista en estética dental con formación en Buenos Aires y más de 8 años transformando sonrisas en Sucre. Miembro de la Sociedad Boliviana de Ortodoncia.
+    </p>
+    <a href="#" class="pill od reveal" style="align-self:flex-start">Conocer al Equipo &rarr;</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     TESTIMONIOS
+════════════════════════════════════ -->
+<section class="testimonials">
+  <div class="test-hdr">
+    <span class="lbl">Lo que Dicen Nuestros Pacientes</span>
+    <h2 class="h-display sec-h2">Testimonios</h2>
+  </div>
+  <div class="tgrid">
+
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tquote">"Me cambiaron la sonrisa en 2 sesiones. Increíble resultado, superó todas mis expectativas."</p>
+      <span class="tauthor">Sofía R. &mdash; Sucre</span>
+    </div>
+
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tquote">"El mejor lugar para ortodoncia en toda la ciudad. Profesionalismo de primer nivel."</p>
+      <span class="tauthor">Marcos T. &mdash; Potosí</span>
+    </div>
+
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p class="tquote">"Atención cálida y resultados profesionales. Me siento con una sonrisa completamente nueva."</p>
+      <span class="tauthor">Ana L. &mdash; Sucre</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     CTA FINAL
+════════════════════════════════════ -->
+<section class="cta">
+  <h2 class="h-display cta-h2">
+    TU MEJOR
+    <span class="dim">/</span>
+    SONRISA
+  </h2>
+  <p class="cta-sub">Agenda tu consulta gratuita hoy y da el primer paso hacia la sonrisa que siempre quisiste.</p>
+  <p class="cta-address">Av. Hernando Siles 432, Sucre, Bolivia</p>
+  <div class="cta-btns">
+    <a href="#" class="pill fw" style="padding:.9rem 2.25rem;font-size:.78rem">Reservar Ahora</a>
+    <a href="https://wa.me/59170000000" class="pill ow" style="padding:.9rem 2.25rem;font-size:.78rem">WhatsApp: +591 70000000</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="foot-top">
+    <a href="#" class="logo" style="font-size:1.25rem">DENTI<br>SUCRE</a>
+    <nav class="foot-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#">Blog</a>
+      <a href="#">Contacto</a>
+    </nav>
+    <div class="foot-social">
+      <!-- Instagram SVG -->
+      <a href="#" class="soc-link" aria-label="Instagram @dentisucre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/>
+        </svg>
+        @dentisucre
+      </a>
+      <!-- Facebook SVG -->
+      <a href="#" class="soc-link" aria-label="Facebook DentiSucre">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+        DentiSucre
+      </a>
+    </div>
+  </div>
+  <p class="foot-copy">&copy; 2025 DentiSucre &mdash; Av. Hernando Siles 432, Sucre, Bolivia</p>
+</footer>
+
+<!-- ════════════════════════════════════
+     WHATSAPP FLOTANTE
+════════════════════════════════════ -->
+<a href="https://wa.me/59170000000" class="wa-btn" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.123 1.528 5.855L.057 23.868a.5.5 0 0 0 .625.601l6.222-1.628A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.87 0-3.634-.49-5.17-1.352l-.37-.215-3.836 1.004 1.023-3.727-.235-.386A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════ -->
+<script>
+// Navbar: scroll shadow
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive: true});
+
+// Reveal on scroll (IntersectionObserver)
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      // Stagger siblings
+      const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+      const idx = siblings.indexOf(e.target);
+      setTimeout(() => {
+        e.target.classList.add('in');
+      }, idx * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: .12});
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
